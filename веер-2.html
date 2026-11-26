@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>mera — веер 2 (тело страницы)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Golos+Text:wght@400;500;600&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F4EFE6; --paper-2:#EBE3D5;
+    --ink:#26221F; --muted:#6E655C; --line:#DED6C7;
+    --accent:#CD5A55; --accent-deep:#9A3A34; --on-accent:#FBF6EE;
+    --r-sm:8px; --r-md:14px; --r-pill:999px;
+    --shadow:0 1px 2px rgba(38,34,31,.05), 0 8px 24px rgba(38,34,31,.08);
+    --gutter:48px; --maxw:1120px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--paper);color:var(--ink);
+    font-family:"Golos Text",system-ui,sans-serif;font-size:17px;line-height:1.5;
+    -webkit-font-smoothing:antialiased;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter);width:100%;}
+  h1,h2,h3{font-family:"Oswald",sans-serif;text-transform:uppercase;
+    line-height:.9;letter-spacing:-.01em;margin:0;}
+  h2{font-size:clamp(28px,3.5vw,40px);font-weight:600;}
+  h3{font-size:clamp(22px,2.4vw,26px);font-weight:600;}
+  .display{font-family:"Oswald",sans-serif;text-transform:uppercase;line-height:.9;
+    letter-spacing:-.015em;font-weight:700;font-size:clamp(44px,8vw,88px);}
+  .over{font-family:"Golos Text";text-transform:uppercase;letter-spacing:.14em;
+    font-weight:600;font-size:14px;color:var(--muted);}
+  .lead{font-size:clamp(17px,2vw,20px);color:var(--ink);max-width:52ch;}
+  .muted{color:var(--muted);}
+  .small{font-size:14px;color:var(--muted);}
+  .hand{font-family:"Caveat";font-size:30px;color:var(--accent);line-height:1;}
+  a{color:inherit;}
+  p{margin:0 0 16px;}
+
+  /* --- кнопки / ссылки --- */
+  .btn{display:inline-flex;align-items:center;gap:10px;font-family:"Golos Text";
+    font-weight:600;font-size:16px;border-radius:var(--r-pill);
+    padding:14px 26px;border:1px solid transparent;cursor:pointer;
+    text-decoration:none;transition:.18s;}
+  .btn-primary{background:var(--accent);color:var(--on-accent);}
+  .btn-primary:hover{background:var(--accent-deep);}
+  .btn-secondary{background:transparent;border-color:var(--line);color:var(--ink);}
+  .btn-secondary:hover{border-color:var(--accent);color:var(--accent);}
+  .btn-paper{background:var(--on-accent);color:var(--ink);}
+  .btn-paper:hover{background:#fff;}
+  .link-arrow{display:inline-flex;align-items:center;gap:8px;color:var(--ink);
+    text-decoration:none;font-weight:500;border-bottom:1px solid transparent;padding-bottom:2px;}
+  .link-arrow:hover{border-color:var(--accent);color:var(--accent);}
+  .chev{width:18px;height:18px;flex:none;}
+  .chev path{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;}
+
+  /* --- шапка --- */
+  .head{position:sticky;top:0;z-index:40;background:var(--paper);border-bottom:1px solid var(--line);}
+  .head .wrap{display:flex;align-items:center;gap:24px;height:64px;}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);}
+  .brand img{width:30px;height:30px;border-radius:7px;object-fit:cover;display:block;}
+  .brand b{font-family:"Golos Text";font-weight:600;font-size:19px;letter-spacing:.01em;}
+  .nav{display:flex;gap:24px;margin-left:8px;}
+  .nav a{font-weight:500;color:var(--ink);text-decoration:none;font-size:15px;}
+  .nav a:hover{color:var(--accent);}
+  .head .spacer{flex:1;}
+  .head .btn{padding:10px 20px;font-size:15px;}
+
+  /* --- переключатель тела --- */
+  .switch{position:sticky;top:64px;z-index:39;background:var(--paper-2);border-bottom:1px solid var(--line);}
+  .switch .wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px;}
+  .switch .cap{font-size:13px;color:var(--muted);margin-right:6px;}
+  .tab{font-family:"Golos Text";font-weight:600;font-size:14px;cursor:pointer;
+    border:1px solid var(--line);background:transparent;color:var(--ink);
+    border-radius:var(--r-pill);padding:8px 16px;transition:.15s;}
+  .tab:hover{border-color:var(--accent);color:var(--accent);}
+  .tab.active{background:var(--accent);border-color:var(--accent);color:var(--on-accent);}
+  .tab .n{opacity:.6;margin-right:6px;}
+  .tab.active .n{opacity:.85;}
+
+  /* --- заглушка под фото --- */
+  .slot{position:relative;background:var(--paper-2);border:1px solid var(--line);
+    border-radius:var(--r-md);overflow:hidden;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+    color:var(--muted);min-height:180px;}
+  .slot svg.cup{width:38px;height:38px;opacity:.5;}
+  .slot svg.cup path{fill:none;stroke:currentColor;stroke-width:1.4;}
+  .slot .lbl{font-size:12px;letter-spacing:.05em;text-transform:uppercase;}
+  .slot .sub{font-size:11px;opacity:.8;margin-top:-4px;}
+  .alt{background:var(--paper-2);}
+  .alt .slot{background:var(--paper);}
+
+  /* --- герой (выбранный вариант 1) --- */
+  .hero{padding:56px 0 64px;border-bottom:1px solid var(--line);}
+  .hero .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;width:100%;}
+  .hero .hand{margin:0 0 10px;}
+  .hero .over{margin-bottom:18px;}
+  .hero .display{margin:0 0 22px;max-width:12ch;}
+  .hero .cta{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:30px;}
+  .hero .slot{height:min(60vh,520px);}
+  .hero .slot svg.cup{width:44px;height:44px;}
+
+  /* --- секции --- */
+  .section{padding:96px 0;}
+  .sec-head{margin-bottom:40px;}
+  .sec-head .over{display:block;margin-bottom:10px;}
+
+  /* меню — карточки */
+  .menu-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;}
+  .menu-grid.six{grid-template-columns:repeat(3,1fr);}
+  .mcard .ph{height:170px;border-radius:var(--r-md);margin-bottom:14px;}
+  .mcard .nm{font-family:"Oswald";text-transform:uppercase;font-size:20px;line-height:1;margin-bottom:6px;}
+  .mcard .fl{font-size:13px;color:var(--muted);margin-bottom:8px;}
+  .mcard .pr{font-weight:600;font-size:17px;}
+  .menu-note{font-size:13px;color:var(--muted);margin-top:28px;}
+
+  /* меню списком (кратко) */
+  .menu-list{border-top:1px solid var(--line);max-width:640px;}
+  .menu-list .row{display:flex;align-items:baseline;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);}
+  .menu-list .nm{font-family:"Oswald";text-transform:uppercase;font-size:22px;line-height:1;}
+  .menu-list .fl{font-size:13px;color:var(--muted);flex:1;}
+  .menu-list .pr{font-weight:600;font-size:17px;white-space:nowrap;}
+
+  /* о месте */
+  .about{display:grid;grid-template-columns:.95fr 1.05fr;gap:56px;align-items:center;}
+  .about.rev{grid-template-columns:1.05fr .95fr;}
+  .about .slot{height:min(58vh,460px);}
+  .about h2{margin-bottom:20px;max-width:14ch;}
+  .about .hand{margin-top:8px;}
+
+  /* о месте — крупное фото на всю ширину (body B) */
+  .place-hero .slot{height:min(64vh,520px);margin-bottom:40px;}
+  .place-hero .tx{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;}
+  .place-hero h2{max-width:14ch;}
+
+  /* красная секция */
+  .red{background:var(--accent-deep);color:var(--on-accent);}
+  .red .inner{display:flex;flex-direction:column;align-items:flex-start;gap:22px;}
+  .red .over{color:rgba(251,246,238,.7);}
+  .red h2{color:var(--on-accent);font-size:clamp(32px,5vw,60px);font-weight:700;max-width:16ch;}
+  .red .lead{color:rgba(251,246,238,.9);}
+
+  /* найти нас */
+  .find{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center;}
+  .find .facts .r{display:flex;gap:18px;padding:16px 0;border-bottom:1px solid var(--line);}
+  .find .facts .r:first-of-type{border-top:1px solid var(--line);}
+  .find .facts .k{font-family:"Oswald";text-transform:uppercase;font-size:15px;width:120px;flex:none;color:var(--muted);}
+  .find .facts .v{font-size:17px;}
+  .find .map{height:min(56vh,420px);}
+  .find .map .lbl{text-transform:uppercase;}
+  .find.big .map{height:min(64vh,480px);}
+
+  /* полоса-факты (body C) */
+  .facts-bar{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;}
+  .facts-bar div{padding:28px 30px;border-right:1px solid var(--line);}
+  .facts-bar div:last-child{border-right:none;}
+  .facts-bar .k{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px;}
+  .facts-bar .v{font-family:"Oswald";text-transform:uppercase;font-size:clamp(22px,2.6vw,30px);line-height:1;}
+
+  /* галерея — живые кадры */
+  .gal{display:grid;grid-template-columns:2fr 1fr 1fr;grid-auto-rows:200px;gap:20px;}
+  .gal .slot:first-child{grid-row:span 2;}
+
+  /* подвал */
+  footer{background:var(--paper-2);border-top:1px solid var(--line);padding:64px 0 40px;}
+  footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;margin-bottom:40px;}
+  footer .brand{margin-bottom:14px;}
+  footer .ftitle{font-family:"Oswald";text-transform:uppercase;font-size:15px;color:var(--muted);margin-bottom:14px;letter-spacing:.02em;}
+  footer .frow{padding:6px 0;font-size:15px;}
+  footer .socials{display:flex;gap:12px;}
+  footer .socials a{width:40px;height:40px;border:1px solid var(--line);border-radius:var(--r-pill);
+    display:flex;align-items:center;justify-content:center;color:var(--ink);transition:.15s;}
+  footer .socials a:hover{border-color:var(--accent);color:var(--accent);}
+  footer .socials svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;}
+  footer .bottom{border-top:1px solid var(--line);padding-top:22px;display:flex;justify-content:space-between;
+    gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);}
+
+  .body{display:none;}
+  .body.on{display:block;}
+
+  @media (max-width:860px){
+    :root{--gutter:20px;}
+    .nav{display:none;}
+    .section{padding:56px 0;}
+    .hero{padding:32px 0 40px;}
+    .hero .grid{grid-template-columns:1fr;gap:26px;}
+    .hero .slot{height:300px;}
+    .menu-grid,.menu-grid.six{grid-template-columns:repeat(2,1fr);gap:18px;}
+    .about,.about.rev,.find,.find.big,.place-hero .tx{grid-template-columns:1fr;gap:26px;}
+    .facts-bar{grid-template-columns:1fr;}
+    .facts-bar div{border-right:none;border-bottom:1px solid var(--line);}
+    .facts-bar div:last-child{border-bottom:none;}
+    .gal{grid-template-columns:1fr 1fr;grid-auto-rows:150px;}
+    .gal .slot:first-child{grid-row:span 1;grid-column:span 2;}
+    footer .cols{grid-template-columns:1fr;gap:28px;}
+    .switch .cap{display:none;}
+    .head .wrap{gap:12px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ШАПКА -->
+<header class="head">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="assets/logo/mera-icon-red.jpg" alt="mera"><b>mera</b></a>
+    <nav class="nav"><a href="#">Меню</a><a href="#">О нас</a><a href="#">Найти нас</a></nav>
+    <span class="spacer"></span>
+    <a class="btn btn-primary" href="#">Заказать <svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
+  </div>
+</header>
+
+<!-- ПЕРЕКЛЮЧАТЕЛЬ ТЕЛА -->
+<div class="switch">
+  <div class="wrap">
+    <span class="cap">Веер 2 — устройство тела (первый экран не меняется):</span>
+    <button class="tab active" data-b="A"><span class="n">A</span>Продукт вперёд</button>
+    <button class="tab" data-b="B"><span class="n">B</span>Про место</button>
+    <button class="tab" data-b="C"><span class="n">C</span>Деловой короткий</button>
+  </div>
+</div>
+
+<!-- ПЕРВЫЙ ЭКРАН (выбран — вариант 1, общий для всех тел) -->
+<section class="hero">
+  <div class="wrap"><div class="grid">
+    <div class="col">
+      <div class="hand">кофе в меру</div>
+      <div class="over">Кофейня в Дагестане / кофе с собой и место, где сесть</div>
+      <h1 class="display">Свой кофе на своей улице</h1>
+      <p class="lead">Варим на совесть и знаем тебя по имени. Забирай стакан с собой или садись — тут тебе рады.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#">Смотреть меню <svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
+        <a class="link-arrow" href="#">Как нас найти <svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+    <div class="col">
+      <div class="slot">
+        <svg class="cup" viewBox="0 0 48 48"><path d="M8 20h26v8a10 10 0 0 1-10 10H18A10 10 0 0 1 8 28z"/><path d="M34 22h4a5 5 0 0 1 0 10h-4"/><path d="M14 8c0 3-3 3-3 6M22 8c0 3-3 3-3 6M30 8c0 3-3 3-3 6"/></svg>
+        <span class="lbl">Фото места</span><span class="sub">фасад mera — вертикальный кадр</span>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ======================= ТЕЛО A · Продукт вперёд ======================= -->
+<div class="body bodyA on">
+
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head"><span class="over">Меню</span><h2>Что сегодня варим</h2></div>
+      <div class="menu-grid">
+        <div class="mcard"><div class="ph slot"><span class="lbl">фото</span></div><div class="nm">Капучино</div><div class="fl">классика на своём молоке</div><div class="pr">— ₽</div></div>
+        <div class="mcard"><div class="ph slot"><span class="lbl">фото</span></div><div class="nm">Раф</div><div class="fl">мягкий, ванильный</div><div class="pr">— ₽</div></div>
+        <div class="mcard"><div class="ph slot"><span class="lbl">фото</span></div><div class="nm">Фильтр</div><div class="fl">зерно недели</div><div class="pr">— ₽</div></div>
+        <div class="mcard"><div class="ph slot"><span class="lbl">фото</span></div><div class="nm">Какао</div><div class="fl">густое, для холодных дней</div><div class="pr">— ₽</div></div>
+      </div>
+      <div class="menu-note">Цены впишем реальные — по твоему прайсу.</div>
+    </div>
+  </section>
+
+  <section class="section red">
+    <div class="wrap"><div class="inner">
+      <span class="over">Кофе с собой</span>
+      <h2>Хороший кофе. Свой район. Каждый день.</h2>
+      <p class="lead">Забежал по дороге — держи стакан с собой. Есть минута — садись, тут тебе рады.</p>
+      <a class="btn btn-paper" href="#">Смотреть меню <svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
+    </div></div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap"><div class="about rev">
+      <div class="tx">
+        <span class="over" style="display:block;margin-bottom:10px">О месте</span>
+        <h2>Своё место рядом</h2>
+        <p>mera — небольшая кофейня в Дагестане. Формат простой: налетел за стаканом с собой по дороге или заходи, садись и оставайся сколько нужно.</p>
+        <p>Варим на совесть, зерно берём свежее, кофе делаем как для своих. Тут запомнят, как ты любишь, и будут рады снова.</p>
+        <div class="hand">заходи как к своим</div>
+      </div>
+      <div class="slot"><svg class="cup" viewBox="0 0 48 48"><path d="M8 20h26v8a10 10 0 0 1-10 10H18A10 10 0 0 1 8 28z"/><path d="M34 22h4a5 5 0 0 1 0 10h-4"/></svg><span class="lbl">Фото места</span><span class="sub">внутри / у стойки</span></div>
+    </div></div>
+  </section>
+
+  <section class="section">
+    <div class="wrap"><div class="find">
+      <div class="facts">
+        <span class="over" style="display:block;margin-bottom:16px">Найти нас</span>
+        <h2 style="margin-bottom:24px">Заходи</h2>
+        <div class="r"><span class="k">Адрес</span><span class="v muted">— впишем реальный —</span></div>
+        <div class="r"><span class="k">Часы</span><span class="v muted">— впишем реальные —</span></div>
+        <div class="r"><span class="k">Телефон</span><span class="v muted">— впишем —</span></div>
+        <div style="margin-top:28px"><a class="btn btn-primary" href="#">Построить маршрут <svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a></div>
+      </div>
+      <div class="slot map"><span class="lbl">Карта</span><span class="sub">точка mera на карте</span></div>
+    </div></div>
+  </section>
+</div>
+
+<!-- ======================= ТЕЛО B · Про место ======================= -->
+<div class="body bodyB">
+
+  <section class="section">
+    <div class="wrap"><div class="place-hero">
+      <div class="slot"><svg class="cup" viewBox="0 0 48 48"><path d="M8 20h26v8a10 10 0 0 1-10 10H18A10 10 0 0 1 8 28z"/><path d="M34 22h4a5 5 0 0 1 0 10h-4"/><path d="M14 8c0 3-3 3-3 6M22 8c0 3-3 3-3 6M30 8c0 3-3 3-3 6"/></svg><span class="lbl">Фото места — на всю ширину</span><span class="sub">фасад / вывеска mera</span></div>
+      <div class="tx">
+        <div>
+          <span class="over" style="display:block;margin-bottom:10px">О месте</span>
+          <h2>Своё место рядом</h2>
+        </div>
+        <div>
+          <p>mera — небольшая кофейня в Дагестане. Заходи за стаканом с собой по дороге или садись и оставайся сколько нужно.</p>
+          <p class="muted">Варим на совесть, зерно свежее, кофе как для своих. <span class="hand" style="display:inline-block;margin-left:6px">свои люди</span></p>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <div class="sec-head"><span class="over">Живые кадры</span><h2>Как у нас</h2></div>
+      <div class="gal">
+        <div class="slot"><span class="lbl">фото</span><span class="sub">интерьер</span></div>
+        <div class="slot"><span class="lbl">фото</span><span class="sub">кофе с собой</span></div>
+        <div class="slot"><span class="lbl">фото</span><span class="sub">стойка</span></div>
+        <div class="slot"><span class="lbl">фото</span><span class="sub">вечер</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head"><span class="over">Меню</span><h2>Что варим</h2></div>
+      <div class="menu-list">
+        <div class="row"><span class="nm">Капучино</span><span class="fl">классика на своём молоке</span><span class="pr">— ₽</span></div>
+        <div class="row"><span class="nm">Раф</span><span class="fl">мягкий, ванильный</span><span class="pr">— ₽</span></div>
+        <div class="row"><span class="nm">Фильтр</span><span class="fl">зерно недели</span><span class="pr">— ₽</span></div>
+        <div class="row"><span class="nm">Какао</span><span class="fl">густое, для холодных дней</span><span class="pr">— ₽</span></div>
+      </div>
+      <div class="menu-note"><a class="link-arrow" href="#">Полное меню <svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a></div>
+    </div>
+  </section>
+
+  <section class="section red">
+    <div class="wrap"><div class="inner">
+      <span class="over">Заходи</span>
+      <h2>Мы уже варим</h2>
+      <p class="lead">Каждый день, для своих. Держи стакан с собой или садись — как удобно.</p>
+      <a class="btn btn-paper" href="#">Как нас найти <svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
+    </div></div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap"><div class="find">
+      <div class="facts">
+        <span class="over" style="display:block;margin-bottom:16px">Найти нас</span>
+        <h2 style="margin-bottom:24px">Заходи</h2>
+        <div class="r"><span class="k">Адрес</span><span class="v muted">— впишем реальный —</span></div>
+        <div class="r"><span class="k">Часы</span><span class="v muted">— впишем реальные —</span></div>
+        <div class="r"><span class="k">Телефон</span><span class="v muted">— впишем —</span></div>
+      </div>
+      <div class="slot map"><span class="lbl">Карта</span><span class="sub">точка mera на карте</span></div>
+    </div></div>
+  </section>
+</div>
+
+<!-- ======================= ТЕЛО C · Деловой короткий ======================= -->
+<div class="body bodyC">
+
+  <section class="section" style="padding-bottom:0">
+    <div class="wrap">
+      <div class="facts-bar">
+        <div><div class="k">Формат</div><div class="v">Кофе с собой</div></div>
+        <div><div class="k">И ещё</div><div class="v">Можно сесть</div></div>
+        <div><div class="k">Часы</div><div class="v muted">— впишем —</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head"><span class="over">Меню</span><h2>Что варим</h2></div>
+      <div class="menu-grid six">
+        <div class="mcard"><div class="ph slot"><span class="lbl">фото</span></div><div class="nm">Эспрессо</div><div class="fl">короткий и плотный</div><div class="pr">— ₽</div></div>
+        <div class="mcard"><div class="ph slot"><span class="lbl">фото</span></div><div class="nm">Капучино</div><div class="fl">классика на своём молоке</div><div class="pr">— ₽</div></div>
+        <div class="mcard"><div class="ph slot"><span class="lbl">фото</span></div><div class="nm">Раф</div><div class="fl">мягкий, ванильный</div><div class="pr">— ₽</div></div>
+        <div class="mcard"><div class="ph slot"><span class="lbl">фото</span></div><div class="nm">Фильтр</div><div class="fl">зерно недели</div><div class="pr">— ₽</div></div>
+        <div class="mcard"><div class="ph slot"><span class="lbl">фото</span></div><div class="nm">Какао</div><div class="fl">густое, для холодных дней</div><div class="pr">— ₽</div></div>
+        <div class="mcard"><div class="ph slot"><span class="lbl">фото</span></div><div class="nm">Матча</div><div class="fl">травяная, на своём молоке</div><div class="pr">— ₽</div></div>
+      </div>
+      <div class="menu-note">Цены впишем реальные — по твоему прайсу.</div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap"><div class="find big">
+      <div class="slot map"><span class="lbl">Карта</span><span class="sub">точка mera на карте</span></div>
+      <div class="facts">
+        <span class="over" style="display:block;margin-bottom:16px">Найти нас</span>
+        <h2 style="margin-bottom:24px">Заходи на кофе</h2>
+        <div class="r"><span class="k">Адрес</span><span class="v muted">— впишем реальный —</span></div>
+        <div class="r"><span class="k">Часы</span><span class="v muted">— впишем реальные —</span></div>
+        <div class="r"><span class="k">Телефон</span><span class="v muted">— впишем —</span></div>
+        <div style="margin-top:28px"><a class="btn btn-primary" href="#">Построить маршрут <svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a></div>
+      </div>
+    </div></div>
+  </section>
+</div>
+
+<!-- ПОДВАЛ (общий) -->
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="#"><img src="assets/logo/mera-icon-red.jpg" alt="mera"><b>mera</b></a>
+        <p class="muted" style="max-width:32ch">Кофейня в Дагестане. Кофе с собой и место, где можно сесть.</p>
+      </div>
+      <div>
+        <div class="ftitle">Контакты</div>
+        <div class="frow muted">Адрес — впишем</div>
+        <div class="frow muted">Часы — впишем</div>
+        <div class="frow muted">Телефон — впишем</div>
+      </div>
+      <div>
+        <div class="ftitle">Мы в сетях</div>
+        <div class="socials">
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="#" aria-label="Telegram"><svg viewBox="0 0 24 24"><path d="M21 4L3 11l5 2 2 6 3-4 5 4z"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="bottom"><span>© mera, 2026</span><span>Кофе с собой / место, где сесть</span></div>
+  </div>
+</footer>
+
+<script>
+  const tabs = document.querySelectorAll('.tab');
+  const bodies = document.querySelectorAll('.body');
+  function show(b){
+    tabs.forEach(t=>t.classList.toggle('active', t.dataset.b===b));
+    bodies.forEach(x=>x.classList.toggle('on', x.classList.contains('body'+b)));
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  tabs.forEach(t=>t.addEventListener('click',()=>show(t.dataset.b)));
+  window.addEventListener('keydown',e=>{
+    const k=e.key.toUpperCase(); if(['A','B','C'].includes(k)) show(k);
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>mera — веер 1 (первый экран)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Golos+Text:wght@400;500;600&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F4EFE6; --paper-2:#EBE3D5;
+    --ink:#26221F; --muted:#6E655C; --line:#DED6C7;
+    --accent:#CD5A55; --accent-deep:#9A3A34; --on-accent:#FBF6EE;
+    --r-sm:8px; --r-md:14px; --r-pill:999px;
+    --shadow:0 1px 2px rgba(38,34,31,.05), 0 8px 24px rgba(38,34,31,.08);
+    --gutter:48px; --maxw:1120px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--paper);color:var(--ink);
+    font-family:"Golos Text",system-ui,sans-serif;font-size:17px;line-height:1.5;
+    -webkit-font-smoothing:antialiased;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter);width:100%;}
+  h1,h2,h3{font-family:"Oswald",sans-serif;text-transform:uppercase;
+    line-height:.9;letter-spacing:-.01em;margin:0;}
+  .display{font-family:"Oswald",sans-serif;text-transform:uppercase;line-height:.9;
+    letter-spacing:-.015em;font-weight:700;font-size:clamp(44px,8vw,88px);}
+  .over{font-family:"Golos Text";text-transform:uppercase;letter-spacing:.14em;
+    font-weight:600;font-size:14px;color:var(--muted);}
+  .lead{font-size:clamp(17px,2vw,20px);color:var(--ink);max-width:46ch;}
+  .muted{color:var(--muted);}
+  .small{font-size:14px;color:var(--muted);}
+  .hand{font-family:"Caveat";font-size:30px;color:var(--accent);line-height:1;}
+  a{color:inherit;}
+
+  /* --- кнопки / ссылки --- */
+  .btn{display:inline-flex;align-items:center;gap:10px;font-family:"Golos Text";
+    font-weight:600;font-size:16px;border-radius:var(--r-pill);
+    padding:14px 26px;border:1px solid transparent;cursor:pointer;
+    text-decoration:none;transition:.18s;}
+  .btn-primary{background:var(--accent);color:var(--on-accent);}
+  .btn-primary:hover{background:var(--accent-deep);}
+  .btn-secondary{background:transparent;border-color:var(--line);color:var(--ink);}
+  .btn-secondary:hover{border-color:var(--accent);color:var(--accent);}
+  .btn-paper{background:var(--on-accent);color:var(--ink);}
+  .btn-paper:hover{background:#fff;}
+  .link-arrow{display:inline-flex;align-items:center;gap:8px;color:var(--ink);
+    text-decoration:none;font-weight:500;border-bottom:1px solid transparent;padding-bottom:2px;}
+  .link-arrow:hover{border-color:var(--accent);color:var(--accent);}
+  .chev{width:18px;height:18px;flex:none;}
+  .chev path{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;}
+
+  /* --- шапка (общая для всех) --- */
+  .head{position:sticky;top:0;z-index:40;background:var(--paper);
+    border-bottom:1px solid var(--line);}
+  .head .wrap{display:flex;align-items:center;gap:24px;height:64px;}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);}
+  .brand img{width:30px;height:30px;border-radius:7px;object-fit:cover;display:block;}
+  .brand b{font-family:"Golos Text";font-weight:600;font-size:19px;letter-spacing:.01em;}
+  .nav{display:flex;gap:24px;margin-left:8px;}
+  .nav a{font-weight:500;color:var(--ink);text-decoration:none;font-size:15px;}
+  .nav a:hover{color:var(--accent);}
+  .head .spacer{flex:1;}
+  .head .btn{padding:10px 20px;font-size:15px;}
+
+  /* --- панель переключения вариантов --- */
+  .switch{position:sticky;top:64px;z-index:39;background:var(--paper-2);
+    border-bottom:1px solid var(--line);}
+  .switch .wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px;}
+  .switch .cap{font-size:13px;color:var(--muted);margin-right:6px;}
+  .tab{font-family:"Golos Text";font-weight:600;font-size:14px;cursor:pointer;
+    border:1px solid var(--line);background:transparent;color:var(--ink);
+    border-radius:var(--r-pill);padding:8px 16px;transition:.15s;}
+  .tab:hover{border-color:var(--accent);color:var(--accent);}
+  .tab.active{background:var(--accent);border-color:var(--accent);color:var(--on-accent);}
+  .tab .n{opacity:.6;margin-right:6px;font-variant-numeric:tabular-nums;}
+  .tab.active .n{opacity:.85;}
+
+  /* --- герой-обёртка --- */
+  .screen{display:none;}
+  .screen.on{display:block;}
+  .hero{min-height:calc(100vh - 122px);display:flex;align-items:center;padding:56px 0;}
+
+  /* заглушка под фото (не генерируем — оставляем место) */
+  .slot{position:relative;background:var(--paper-2);border:1px solid var(--line);
+    border-radius:var(--r-md);overflow:hidden;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+    color:var(--muted);min-height:220px;}
+  .slot svg{width:40px;height:40px;opacity:.5;}
+  .slot svg path,.slot svg circle{fill:none;stroke:currentColor;stroke-width:1.4;}
+  .slot .lbl{font-size:13px;letter-spacing:.04em;text-transform:uppercase;}
+  .slot .sub{font-size:12px;opacity:.8;margin-top:-4px;}
+
+  /* маркер направления (термины) — уголок внизу героя */
+  .terms{border-top:1px solid var(--line);padding:16px 0 40px;}
+  .terms .wrap{display:flex;gap:14px;flex-wrap:wrap;align-items:baseline;}
+  .terms b{font-family:"Golos Text";font-weight:600;font-size:13px;text-transform:uppercase;
+    letter-spacing:.1em;color:var(--accent);}
+  .terms span{font-size:13px;color:var(--muted);}
+  .terms .sl{color:var(--line);}
+
+  /* ====== V1 · Витрина-журнал ====== */
+  .v1 .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;width:100%;}
+  .v1 .hand{margin:0 0 10px;}
+  .v1 .over{margin-bottom:18px;}
+  .v1 .display{margin:0 0 22px;max-width:12ch;}
+  .v1 .cta{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:30px;}
+  .v1 .slot{height:min(66vh,560px);}
+
+  /* ====== V2 · Вывеска ====== */
+  .v2 .hero{padding-top:32px;padding-bottom:0;}
+  .v2 .stage{position:relative;width:100%;}
+  .v2 .slot{height:min(72vh,600px);align-items:flex-start;justify-content:flex-start;padding:40px;}
+  .v2 .calm{position:relative;z-index:2;max-width:14ch;}
+  .v2 .over{margin-bottom:16px;}
+  .v2 .display{margin:0 0 20px;}
+  .v2 .slotcup{position:absolute;right:40px;bottom:40px;opacity:.5;}
+  .v2 .infobar{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);
+    border-top:none;border-radius:0 0 var(--r-md) var(--r-md);background:var(--paper);}
+  .v2 .infobar div{padding:18px 22px;border-right:1px solid var(--line);}
+  .v2 .infobar div:last-child{border-right:none;}
+  .v2 .infobar .k{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px;}
+  .v2 .infobar .val{font-family:"Oswald";text-transform:uppercase;font-size:22px;line-height:1;}
+  .v2 .cta{margin-top:22px;}
+
+  /* ====== V3 · Меню-первым ====== */
+  .v3 .grid{display:grid;grid-template-columns:1fr .8fr;gap:56px;align-items:center;width:100%;}
+  .v3 .over{margin-bottom:16px;}
+  .v3 .display{font-size:clamp(40px,6.2vw,78px);margin:0 0 20px;max-width:11ch;}
+  .v3 .cta{margin-top:26px;}
+  .v3 .today{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-md);
+    box-shadow:var(--shadow);padding:26px 28px;}
+  .v3 .today .th{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px;}
+  .v3 .today h3{font-size:22px;}
+  .v3 .row{display:flex;align-items:baseline;gap:14px;padding:16px 0;border-top:1px solid var(--line);}
+  .v3 .row .nm{font-family:"Oswald";text-transform:uppercase;font-size:20px;line-height:1;}
+  .v3 .row .ds{font-size:13px;color:var(--muted);flex:1;}
+  .v3 .row .pr{font-weight:600;font-size:17px;color:var(--ink);white-space:nowrap;}
+  .v3 .today .note{font-size:12px;color:var(--muted);margin-top:14px;}
+
+  /* ====== V4 · Красная плашка ====== */
+  .v4 .grid{display:grid;grid-template-columns:1fr 1fr;gap:0;width:100%;
+    border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;min-height:min(70vh,580px);}
+  .v4 .panel{background:var(--accent-deep);color:var(--on-accent);padding:52px;
+    display:flex;flex-direction:column;justify-content:center;}
+  .v4 .panel .over{color:rgba(251,246,238,.7);margin-bottom:18px;}
+  .v4 .panel .display{color:var(--on-accent);margin:0 0 22px;max-width:13ch;}
+  .v4 .panel .lead{color:rgba(251,246,238,.9);}
+  .v4 .panel .hand{color:var(--on-accent);opacity:.9;margin-top:24px;}
+  .v4 .panel .cta{margin-top:28px;}
+  .v4 .slot{border:none;border-radius:0;height:100%;}
+
+  /* ====== V5 · Тихий центр ====== */
+  .v5 .hero{align-items:flex-start;}
+  .v5 .top{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;width:100%;flex-wrap:wrap;}
+  .v5 .over{margin-bottom:22px;}
+  .v5 .display{font-size:clamp(46px,9vw,104px);margin:0 0 8px;max-width:14ch;}
+  .v5 .lines{margin-top:38px;border-top:1px solid var(--line);}
+  .v5 .ln{display:flex;align-items:baseline;gap:18px;padding:16px 0;border-bottom:1px solid var(--line);}
+  .v5 .ln .k{font-family:"Oswald";text-transform:uppercase;font-size:15px;letter-spacing:.02em;
+    width:130px;flex:none;color:var(--muted);}
+  .v5 .ln .v{font-size:17px;}
+  .v5 .clip{width:220px;flex:none;}
+  .v5 .clip .slot{height:150px;min-height:0;border-radius:var(--r-sm);}
+  .v5 .cta{margin-top:30px;}
+
+  /* --- мобилка --- */
+  @media (max-width:860px){
+    :root{--gutter:20px;}
+    .nav{display:none;}
+    .hero{min-height:0;padding:36px 0;}
+    .v1 .grid,.v3 .grid,.v4 .grid{grid-template-columns:1fr;gap:28px;}
+    .v4 .grid{min-height:0;}
+    .v4 .panel{padding:34px;}
+    .v1 .slot{height:300px;}
+    .v2 .slot{height:56vh;padding:24px;}
+    .v2 .infobar{grid-template-columns:1fr;}
+    .v2 .infobar div{border-right:none;border-bottom:1px solid var(--line);}
+    .v2 .infobar div:last-child{border-bottom:none;}
+    .v5 .display{font-size:clamp(40px,13vw,64px);}
+    .v5 .clip{width:100%;}
+    .v5 .ln .k{width:110px;}
+    .switch .cap{display:none;}
+    .head .wrap{gap:12px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ШАПКА (общая) -->
+<header class="head">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="assets/logo/mera-icon-red.jpg" alt="mera"><b>mera</b></a>
+    <nav class="nav">
+      <a href="#">Меню</a><a href="#">О нас</a><a href="#">Найти нас</a>
+    </nav>
+    <span class="spacer"></span>
+    <a class="btn btn-primary" href="#">Заказать
+      <svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
+  </div>
+</header>
+
+<!-- ПЕРЕКЛЮЧАТЕЛЬ -->
+<div class="switch">
+  <div class="wrap">
+    <span class="cap">Веер 1 — выбери первый экран «с характером»:</span>
+    <button class="tab active" data-v="1"><span class="n">1</span>Витрина-журнал</button>
+    <button class="tab" data-v="2"><span class="n">2</span>Вывеска</button>
+    <button class="tab" data-v="3"><span class="n">3</span>Меню-первым</button>
+    <button class="tab" data-v="4"><span class="n">4</span>Красная плашка</button>
+    <button class="tab" data-v="5"><span class="n">5</span>Тихий центр</button>
+  </div>
+</div>
+
+<!-- ================= V1 · Витрина-журнал ================= -->
+<section class="screen v1 on" data-screen="1">
+  <div class="hero"><div class="wrap"><div class="grid">
+    <div class="col">
+      <div class="hand">кофе в меру</div>
+      <div class="over">Кофейня в Дагестане / кофе с собой и место, где сесть</div>
+      <h1 class="display">Свой кофе на своей улице</h1>
+      <p class="lead">Варим на совесть и знаем тебя по имени. Забирай стакан с собой или садись — тут тебе рады.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#">Смотреть меню
+          <svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
+        <a class="link-arrow" href="#">Как нас найти
+          <svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+    <div class="col">
+      <div class="slot">
+        <svg viewBox="0 0 48 48"><path d="M8 20h26v8a10 10 0 0 1-10 10H18A10 10 0 0 1 8 28z"/><path d="M34 22h4a5 5 0 0 1 0 10h-4"/><path d="M14 8c0 3-3 3-3 6M22 8c0 3-3 3-3 6M30 8c0 3-3 3-3 6"/></svg>
+        <span class="lbl">Фото места</span>
+        <span class="sub">фасад mera — вертикальный кадр</span>
+      </div>
+    </div>
+  </div></div></div>
+  <div class="terms"><div class="wrap">
+    <b>Термины</b>
+    <span>асимметричный сплит</span><span class="sl">/</span>
+    <span>крупный Oswald слева</span><span class="sl">/</span>
+    <span>полноростовое фото справа</span><span class="sl">/</span>
+    <span>тонкая линия-делитель</span><span class="sl">/</span>
+    <span>одна рукописная пометка</span><span class="sl">/</span>
+    <span>спокойный воздух</span>
+  </div></div>
+</section>
+
+<!-- ================= V2 · Вывеска ================= -->
+<section class="screen v2" data-screen="2">
+  <div class="hero"><div class="wrap"><div class="stage">
+    <div class="slot">
+      <div class="calm">
+        <div class="over">Кофе с собой / Дагестан</div>
+        <h1 class="display">Заходи — мы уже варим</h1>
+        <div class="cta">
+          <a class="btn btn-primary" href="#">Заказать кофе
+            <svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+      <svg class="slotcup" viewBox="0 0 48 48"><path d="M8 20h26v8a10 10 0 0 1-10 10H18A10 10 0 0 1 8 28z"/><path d="M34 22h4a5 5 0 0 1 0 10h-4"/><path d="M14 8c0 3-3 3-3 6M22 8c0 3-3 3-3 6"/></svg>
+    </div>
+    <div class="infobar">
+      <div><div class="k">Формат</div><div class="val">Кофе с собой</div></div>
+      <div><div class="k">И ещё</div><div class="val">Можно сесть</div></div>
+      <div><div class="k">Часы</div><div class="val">— впишем —</div></div>
+    </div>
+  </div></div></div>
+  <div class="terms"><div class="wrap">
+    <b>Термины</b>
+    <span>широкий кадр места</span><span class="sl">/</span>
+    <span>заголовок в спокойной зоне без подложки</span><span class="sl">/</span>
+    <span>нижняя инфо-полоса</span><span class="sl">/</span>
+    <span>минимум элементов</span><span class="sl">/</span>
+    <span>уверенный заголовок</span>
+  </div></div>
+</section>
+
+<!-- ================= V3 · Меню-первым ================= -->
+<section class="screen v3" data-screen="3">
+  <div class="hero"><div class="wrap"><div class="grid">
+    <div class="col">
+      <div class="over">Сегодня в mera</div>
+      <h1 class="display">Настоящий кофе рядом</h1>
+      <p class="lead">Без пафоса и длинных описаний. Свежая обжарка, понятное меню, честная цена.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#">Полное меню
+          <svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+    <div class="col">
+      <div class="today">
+        <div class="th"><h3>Сегодня варим</h3><span class="hand">свежо</span></div>
+        <div class="row"><span class="nm">Капучино</span><span class="ds">классика на своём молоке</span><span class="pr">— ₽</span></div>
+        <div class="row"><span class="nm">Раф</span><span class="ds">мягкий, ванильный</span><span class="pr">— ₽</span></div>
+        <div class="row"><span class="nm">Фильтр</span><span class="ds">зерно недели</span><span class="pr">— ₽</span></div>
+        <div class="note">Цены впишем реальные — когда дашь прайс.</div>
+      </div>
+    </div>
+  </div></div></div>
+  <div class="terms"><div class="wrap">
+    <b>Термины</b>
+    <span>заголовок + прайс-лист рядом</span><span class="sl">/</span>
+    <span>редакторская сетка</span><span class="sl">/</span>
+    <span>карточка «сегодня» с тенью</span><span class="sl">/</span>
+    <span>деловой ритм</span><span class="sl">/</span>
+    <span>продукт на первом экране</span>
+  </div></div>
+</section>
+
+<!-- ================= V4 · Красная плашка ================= -->
+<section class="screen v4" data-screen="4">
+  <div class="hero"><div class="wrap"><div class="grid">
+    <div class="panel">
+      <div class="over">mera · кофейня</div>
+      <h1 class="display">Кофе, как дома. Только лучше</h1>
+      <p class="lead">Своё место рядом. Тут варят по-честному и помнят, как ты любишь.</p>
+      <div class="cta">
+        <a class="btn btn-paper" href="#">Зайти на кофе
+          <svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="hand">свои люди</div>
+    </div>
+    <div class="slot">
+      <svg viewBox="0 0 48 48"><path d="M8 20h26v8a10 10 0 0 1-10 10H18A10 10 0 0 1 8 28z"/><path d="M34 22h4a5 5 0 0 1 0 10h-4"/><path d="M14 8c0 3-3 3-3 6M22 8c0 3-3 3-3 6M30 8c0 3-3 3-3 6"/></svg>
+      <span class="lbl">Фото</span>
+      <span class="sub">кофе с собой — стакан крупно</span>
+    </div>
+  </div></div></div>
+  <div class="terms"><div class="wrap">
+    <b>Термины</b>
+    <span>цветной блок-манифест</span><span class="sl">/</span>
+    <span>кремовый текст на красном</span><span class="sl">/</span>
+    <span>контраст бумага / красный</span><span class="sl">/</span>
+    <span>смелый характер</span><span class="sl">/</span>
+    <span>фото рядом с плашкой</span>
+  </div></div>
+</section>
+
+<!-- ================= V5 · Тихий центр ================= -->
+<section class="screen v5" data-screen="5">
+  <div class="hero"><div class="wrap">
+    <div class="top">
+      <div class="col">
+        <div class="over">mera / кофейня в Дагестане</div>
+        <h1 class="display">Место, где тебя знают</h1>
+        <div class="hand">загляни</div>
+      </div>
+      <div class="clip">
+        <div class="slot">
+          <svg viewBox="0 0 48 48"><path d="M8 20h26v8a10 10 0 0 1-10 10H18A10 10 0 0 1 8 28z"/><path d="M34 22h4a5 5 0 0 1 0 10h-4"/></svg>
+          <span class="lbl">Вывеска</span>
+        </div>
+      </div>
+    </div>
+    <div class="lines">
+      <div class="ln"><span class="k">Формат</span><span class="v">Кофе с собой — и место, где можно сесть с ноутбуком.</span></div>
+      <div class="ln"><span class="k">Адрес</span><span class="v muted">— впишем реальный —</span></div>
+      <div class="ln"><span class="k">Часы</span><span class="v muted">— впишем реальные —</span></div>
+    </div>
+    <div class="cta">
+      <a class="btn btn-primary" href="#">Написать нам
+        <svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
+    </div>
+  </div></div>
+  <div class="terms"><div class="wrap">
+    <b>Термины</b>
+    <span>типографика-герой</span><span class="sl">/</span>
+    <span>бумага почти без фото</span><span class="sl">/</span>
+    <span>тонкие линии-выноски</span><span class="sl">/</span>
+    <span>сдержанность и воздух</span><span class="sl">/</span>
+    <span>маленький кадр-клочок сбоку</span>
+  </div></div>
+</section>
+
+<script>
+  const tabs = document.querySelectorAll('.tab');
+  const screens = document.querySelectorAll('.screen');
+  function show(v){
+    tabs.forEach(t=>t.classList.toggle('active', t.dataset.v===v));
+    screens.forEach(s=>s.classList.toggle('on', s.dataset.screen===v));
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  tabs.forEach(t=>t.addEventListener('click',()=>show(t.dataset.v)));
+  // клавиши 1–5
+  window.addEventListener('keydown',e=>{ if(e.key>='1'&&e.key<='5') show(e.key); });
+</script>
+</body>
+</html>

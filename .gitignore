@@ -1,0 +1,18 @@
+﻿# Служебные папки
+/.vercel/
+/.claude/
+/.impeccable/
+
+# Архив с референсами
+/reference.zip
+
+# Исходники и старые версии видео
+/assets/photos/video_оригинал.mp4
+/assets/photos/doc_2026-09-21_14-50-56.mp4
+/assets/photos/hero-loop-crossfade-archive.mp4
+
+# Архивные фото и пробные обрезки
+/assets/photos/fasad-vecher.jpg
+/assets/photos/menu.jpg
+/assets/photos/photo_3_2026-09-21_14-48-29.jpg
+/assets/photos/photo_3-sq.jpg

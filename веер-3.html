@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>mera — пять новых первых экранов</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Golos+Text:wght@400;500;600&family=Caveat:wght@500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f4efe6;
+      --paper-2: #ebe3d5;
+      --ink: #26221f;
+      --muted: #655c53;
+      --line: #ded6c7;
+      --accent: #9a3a34;
+      --light: #fbf6ee;
+      --gutter: clamp(18px, 5vw, 80px);
+      --display: "Oswald", "Arial Narrow", sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Golos Text", sans-serif; }
+    button, a { font: inherit; }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .masthead, .chooser { padding-inline: var(--gutter); }
+    .masthead { min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--line); }
+    .brand { display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: 1.2rem; }
+    .brand img { width: 34px; height: 34px; border-radius: 50%; }
+    .masthead a { font-size: .88rem; text-underline-offset: .22em; }
+    .chooser { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding-block: 10px; background: var(--paper-2); border-bottom: 1px solid var(--line); }
+    .chooser > span { margin-right: 8px; color: var(--muted); font-size: .82rem; }
+    .chooser button { min-height: 40px; padding: 4px 11px; border: 1px solid var(--line); border-radius: 4px; color: var(--ink); background: var(--paper); cursor: pointer; font-size: .82rem; }
+    .chooser button:hover { border-color: var(--accent); }
+    .chooser button[aria-pressed="true"] { background: var(--accent); color: var(--light); border-color: var(--accent); }
+    .chooser button:focus-visible { outline-color: var(--ink); }
+    [hidden] { display: none !important; }
+    .screen { --hero-height: max(560px, calc(100svh - 126px)); min-height: var(--hero-height); }
+    h1 { margin: 0; font: 700 clamp(2.65rem, 6.4vw, 6rem)/.94 var(--display); text-transform: uppercase; text-wrap: balance; }
+    .eyebrow { margin: 0 0 14px; font-size: .86rem; font-weight: 600; }
+    .hand { display: block; margin: 0 0 12px; font: 500 2.3rem/.9 "Caveat", cursive; color: var(--accent); }
+    .lead { max-width: 35ch; margin: 18px 0 0; line-height: 1.5; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; margin-top: 23px; }
+    .actions a { font-size: .87rem; font-weight: 600; text-underline-offset: .22em; }
+    .actions .primary { display: inline-flex; align-items: center; min-height: 44px; padding: 0 15px; border-radius: 4px; background: var(--accent); color: var(--light); text-decoration: none; }
+    .actions .primary:hover { background: #81312c; }
+
+    .full { position: relative; isolation: isolate; display: grid; align-items: end; padding: 32px var(--gutter); background: var(--ink); color: var(--light); }
+    .full > img { position: absolute; inset: 0; z-index: -1; object-position: center 92%; }
+    .full .copy { max-width: min(42rem, 100%); }
+    .full h1 { font-size: clamp(2.6rem, 5.5vw, 5.25rem); }
+    .full h1, .full .eyebrow, .full .actions a:not(.primary) { text-shadow: 0 1px 2px #201c19, 0 2px 12px #201c19; }
+    .full .actions { margin-top: 18px; }
+
+    .window { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); }
+    .window > img { height: var(--hero-height); object-position: center 55%; }
+    .window .copy { align-self: center; padding: 48px var(--gutter); }
+    .window h1 { font-size: clamp(2.6rem, 5.6vw, 5.3rem); }
+    .address { margin: 28px 0 0; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; line-height: 1.5; }
+
+    .street { padding: clamp(28px, 5vw, 58px) var(--gutter) 28px; }
+    .street .intro { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); align-items: end; gap: 24px 46px; margin-bottom: 28px; }
+    .street h1 { text-wrap: initial; }
+    .street .lead { margin-top: 0; }
+    .street .photos { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); gap: 10px; height: clamp(260px, 36vw, 470px); }
+    .street .photos img { min-height: 0; object-position: center 54%; }
+
+    .album { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: clamp(22px, 5vw, 76px); padding: 46px var(--gutter); background: var(--paper-2); }
+    .album h1 { font-size: clamp(2.6rem, 5.55vw, 5.3rem); }
+    .album .photos { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); grid-template-rows: 35px clamp(230px, 30vw, 388px) 48px; gap: 0 12px; }
+    .album img:first-child { grid-area: 1 / 1 / 3 / 2; object-position: center 59%; }
+    .album img:last-child { grid-area: 2 / 2 / 4 / 3; object-position: center 62%; }
+
+    .poster { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.2fr) minmax(0, .85fr); align-items: center; padding: 28px var(--gutter); gap: clamp(12px, 3vw, 44px); }
+    .poster > img { height: min(68svh, 580px); min-height: 360px; object-position: center 42%; }
+    .poster h1 { font-size: clamp(2.55rem, 5.3vw, 5.1rem); }
+    .poster .details { align-self: end; padding-bottom: 13%; }
+    .poster .lead { margin-top: 0; }
+
+    @media (max-width: 800px) {
+      .screen { --hero-height: max(455px, calc(100svh - 165px)); }
+      .window { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .poster { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .poster > img { grid-column: 2; grid-row: 1 / 3; min-height: 0; height: clamp(330px, 60vw, 450px); }
+      .poster .details { padding-bottom: 0; align-self: start; }
+    }
+    @media (max-width: 560px) {
+      .masthead { min-height: 54px; }
+      .chooser > span { width: 100%; }
+      .screen { --hero-height: max(430px, calc(100svh - 178px)); }
+      .full { padding-bottom: 25px; }
+      .full > img { object-position: 43% bottom; }
+      .full .eyebrow { margin-bottom: 10px; }
+      .window, .street .intro, .album { grid-template-columns: 1fr; }
+      .window > img { height: 245px; object-position: center 59%; }
+      .window .copy { padding: 24px var(--gutter) 32px; }
+      .street .intro { gap: 12px; margin-bottom: 21px; }
+      .street .photos { height: 190px; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 6px; }
+      .album { padding-block: 28px; }
+      .album .photos { grid-template-rows: 20px 226px 26px; }
+      .poster { grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); align-content: center; padding-block: 26px; }
+      .poster h1 { font-size: clamp(2rem, 8.2vw, 2.8rem); }
+      .poster > img { grid-row: 1; height: clamp(190px, 59vw, 300px); }
+      .poster .details { grid-column: 1 / -1; }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand"><img src="assets/logo/mera-icon-red.jpg" alt="">mera</div>
+    <a href="mera.html">Текущий сайт</a>
+  </header>
+
+  <nav class="chooser" aria-label="Варианты первого экрана">
+    <span>Веер 3 / первый экран</span>
+    <button type="button" aria-controls="full" aria-pressed="true">1. Фасад во весь экран</button>
+    <button type="button" aria-controls="window" aria-pressed="false">2. У окна</button>
+    <button type="button" aria-controls="street" aria-pressed="false">3. По дороге</button>
+    <button type="button" aria-controls="album" aria-pressed="false">4. Два кадра</button>
+    <button type="button" aria-controls="poster" aria-pressed="false">5. Афиша</button>
+  </nav>
+
+  <main>
+    <section class="screen full" id="full" aria-labelledby="full-title">
+      <img src="assets/photos/fasad-vecher-ed.jpg" alt="Освещённый фасад кофейни mera вечером">
+      <div class="copy">
+        <p class="eyebrow">Кофейня в Дагестане</p>
+        <h1 id="full-title">Свой кофе<br>на своей улице</h1>
+        <div class="actions"><a class="primary" href="mera.html#menu">Смотреть меню</a><a href="mera.html#find">Как нас найти</a></div>
+      </div>
+    </section>
+
+    <section class="screen window" id="window" aria-labelledby="window-title" hidden>
+      <img src="assets/photos/photo_2_2026-09-21_14-48-29.jpg" alt="Столики внутри кофейни mera">
+      <div class="copy">
+        <span class="hand">кофе в меру</span>
+        <h1 id="window-title">Свой кофе на своей улице</h1>
+        <p class="lead">Варим на совесть и знаем тебя по имени. Забирай стакан с собой или садись — тут тебе рады.</p>
+        <div class="actions"><a class="primary" href="mera.html#menu">Смотреть меню</a><a href="mera.html#find">Как нас найти</a></div>
+        <p class="address">Буйнакск, мкр. Дружба, 5/1</p>
+      </div>
+    </section>
+
+    <section class="screen street" id="street" aria-labelledby="street-title" hidden>
+      <div class="intro">
+        <div>
+          <p class="eyebrow">Кофейня в Дагестане</p>
+          <h1 id="street-title">Свой кофе<br>на своей улице</h1>
+        </div>
+        <div>
+          <p class="lead">Варим на совесть и знаем тебя по имени. Забирай стакан с собой или садись — тут тебе рады.</p>
+          <div class="actions"><a class="primary" href="mera.html#menu">Смотреть меню</a><a href="mera.html#find">Как нас найти</a></div>
+        </div>
+      </div>
+      <div class="photos">
+        <img src="assets/photos/fasad-vecher-ed.jpg" alt="Вид на кофейню mera с улицы">
+        <img src="assets/photos/photo_4_2026-09-21_14-48-29.jpg" alt="Красная вывеска у входа">
+      </div>
+    </section>
+
+    <section class="screen album" id="album" aria-labelledby="album-title" hidden>
+      <div class="copy">
+        <span class="hand">кофе в меру</span>
+        <h1 id="album-title">Свой кофе на своей улице</h1>
+        <p class="lead">Варим на совесть и знаем тебя по имени. Забирай стакан с собой или садись — тут тебе рады.</p>
+        <div class="actions"><a class="primary" href="mera.html#menu">Смотреть меню</a><a href="mera.html#find">Как нас найти</a></div>
+      </div>
+      <div class="photos">
+        <img src="assets/photos/photo_1_2026-09-21_14-48-29.jpg" alt="Уголок кофейни с креслами">
+        <img src="assets/photos/photo_4_2026-09-21_14-48-29.jpg" alt="Красная вывеска у входа">
+      </div>
+    </section>
+
+    <section class="screen poster" id="poster" aria-labelledby="poster-title" hidden>
+      <div>
+        <p class="eyebrow">Кофейня в Дагестане</p>
+        <h1 id="poster-title">Свой кофе на своей улице</h1>
+      </div>
+      <img src="assets/photos/fasad-mera.jpg" alt="Вывеска mera на фасаде">
+      <div class="details">
+        <p class="lead">Варим на совесть и знаем тебя по имени. Забирай стакан с собой или садись — тут тебе рады.</p>
+        <div class="actions"><a class="primary" href="mera.html#menu">Смотреть меню</a><a href="mera.html#find">Как нас найти</a></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const choices = document.querySelectorAll('.chooser button');
+    for (const choice of choices) {
+      choice.addEventListener('click', () => {
+        for (const button of choices) {
+          const selected = button === choice;
+          button.setAttribute('aria-pressed', selected);
+          document.getElementById(button.getAttribute('aria-controls')).hidden = !selected;
+        }
+      });
+    }
+  </script>
+</body>
+</html>

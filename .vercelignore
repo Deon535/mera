@@ -1,0 +1,20 @@
+# рабочие/служебные файлы — на сайт не нужны
+*.md
+веер-1.html
+веер-2.html
+веер-3.html
+веер-меню/
+ui-kit.html
+reference.zip
+.impeccable
+.claude
+
+# архивные и неиспользуемые медиа
+assets/photos/doc_2026-09-21_14-50-56.mp4
+assets/photos/video_оригинал.mp4
+assets/photos/hero-loop-crossfade-archive.mp4
+assets/photos/fasad-vecher.jpg
+assets/photos/kofe-s-soboy.jpg
+assets/photos/menu.jpg
+assets/photos/photo_3-sq.jpg
+assets/photos/photo_3_2026-09-21_14-48-29.jpg

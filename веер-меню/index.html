@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>mera — два варианта меню</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Golos+Text:wght@400;500;600&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F4EFE6; --paper-2:#EBE3D5;
+    --ink:#26221F; --muted:#655C53; --line:#DED6C7;
+    --accent:#CD5A55; --accent-deep:#9A3A34; --on-accent:#FBF6EE;
+    --r-sm:8px; --r-md:14px; --r-pill:999px;
+    --shadow:0 1px 2px rgba(38,34,31,.05), 0 8px 24px rgba(38,34,31,.08);
+    --gutter:48px; --maxw:1120px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);
+    font-family:"Golos Text",system-ui,sans-serif;font-size:17px;line-height:1.5;
+    -webkit-font-smoothing:antialiased;}
+  ::selection{background:var(--accent);color:var(--on-accent);}
+  a:focus-visible,button:focus-visible,.btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:var(--r-sm);}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter);width:100%;}
+  h1,h2,h3{font-family:"Oswald",sans-serif;text-transform:uppercase;
+    line-height:.9;letter-spacing:-.01em;margin:0;}
+  h2{font-size:clamp(28px,3.5vw,40px);font-weight:600;}
+  h3{font-size:clamp(22px,2.4vw,26px);font-weight:600;}
+  .display{font-family:"Oswald",sans-serif;text-transform:uppercase;line-height:.9;
+    letter-spacing:-.015em;font-weight:700;font-size:clamp(44px,7vw,78px);}
+  .over{font-family:"Golos Text";text-transform:uppercase;letter-spacing:.14em;
+    font-weight:600;font-size:14px;color:var(--muted);}
+  .lead{font-size:clamp(17px,2vw,20px);color:var(--ink);max-width:52ch;}
+  .muted{color:var(--muted);}
+  .small{font-size:14px;color:var(--muted);}
+  .hand{font-family:"Caveat";font-size:30px;color:var(--accent);line-height:1;}
+  a{color:inherit;}
+  p{margin:0 0 16px;}
+
+  .btn{display:inline-flex;align-items:center;gap:10px;font-family:"Golos Text";
+    font-weight:700;font-size:18px;border-radius:var(--r-pill);
+    padding:14px 26px;border:1px solid transparent;cursor:pointer;
+    text-decoration:none;transition:.18s;}
+  .btn-primary{background:var(--accent);color:var(--on-accent);}
+  .btn-primary:hover{background:var(--accent-deep);}
+  .btn-secondary{background:transparent;border-color:var(--line);color:var(--ink);}
+  .btn-secondary:hover{border-color:var(--accent);color:var(--accent);}
+  .btn-paper{background:var(--on-accent);color:var(--ink);}
+  .btn-paper:hover{background:#fff;}
+  .link-arrow{display:inline-flex;align-items:center;gap:8px;color:var(--ink);
+    text-decoration:none;font-weight:500;border-bottom:1px solid transparent;padding-bottom:2px;}
+  .link-arrow:hover{border-color:var(--accent-deep);color:var(--accent-deep);}
+  .chev{width:18px;height:18px;flex:none;}
+  .chev path{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;}
+
+  .head{position:sticky;top:0;z-index:40;background:var(--paper);border-bottom:1px solid var(--line);}
+  .head .wrap{display:flex;align-items:center;gap:24px;height:64px;}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);}
+  .brand img{width:30px;height:30px;border-radius:7px;object-fit:cover;display:block;}
+  .brand b{font-family:"Golos Text";font-weight:600;font-size:19px;letter-spacing:.01em;}
+  .nav{display:flex;gap:24px;margin-left:8px;}
+  .nav a{font-weight:500;color:var(--ink);text-decoration:none;font-size:15px;}
+  .nav a:hover{color:var(--accent-deep);}
+  .head .spacer{flex:1;}
+  .head .btn{padding:10px 20px;font-size:16px;}
+  .mnav{display:none;position:relative;}
+  .mnav summary{list-style:none;cursor:pointer;width:38px;height:38px;border:1px solid var(--line);
+    border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;color:var(--ink);}
+  .mnav summary::-webkit-details-marker{display:none}
+  .mnav summary svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;}
+  .mnav[open] summary{border-color:var(--accent);color:var(--accent);}
+  .mnav nav{position:absolute;top:calc(100% + 10px);left:0;background:var(--paper);
+    border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--shadow);
+    display:flex;flex-direction:column;min-width:180px;overflow:hidden;z-index:50;}
+  .mnav nav a{padding:14px 18px;font-weight:500;color:var(--ink);text-decoration:none;
+    border-bottom:1px solid var(--line);}
+  .mnav nav a:last-child{border-bottom:none;}
+  .mnav nav a:hover{color:var(--accent-deep);background:var(--paper-2);}
+
+  .menu-list{border-top:1px solid var(--line);max-width:640px;}
+  .menu-list .row{display:flex;align-items:baseline;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);}
+  .menu-list .nm{font-family:"Oswald";text-transform:uppercase;font-size:22px;line-height:1;}
+  .menu-list .fl{font-size:13px;color:var(--muted);flex:1;}
+  .menu-list .pr{font-weight:600;font-size:17px;white-space:nowrap;}
+  .menu-note{font-size:13px;color:var(--muted);margin-top:28px;}
+  .menu-note button{font:inherit;background:none;border:none;padding:0;cursor:pointer;}
+
+  /* полное меню — диалог */
+  dialog.full-menu{border:none;padding:0;border-radius:var(--r-md);background:var(--paper);
+    box-shadow:var(--shadow);width:min(920px,92vw);max-height:86vh;color:var(--ink);}
+  dialog.full-menu::backdrop{background:rgba(38,34,31,.55);backdrop-filter:blur(2px);}
+  dialog.full-menu .fm-head{position:sticky;top:0;background:var(--paper);z-index:1;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:20px 28px;border-bottom:1px solid var(--line);}
+  dialog.full-menu .fm-head h3{margin:0;}
+  dialog.full-menu .fm-close{width:36px;height:36px;flex:none;border:1px solid var(--line);
+    border-radius:var(--r-pill);background:none;cursor:pointer;color:var(--ink);
+    display:flex;align-items:center;justify-content:center;transition:.15s;}
+  dialog.full-menu .fm-close:hover{border-color:var(--accent);color:var(--accent);}
+  dialog.full-menu .fm-close svg{width:16px;height:16px;fill:none;stroke:currentColor;
+    stroke-width:2;stroke-linecap:round;}
+  dialog.full-menu .fm-body{padding:24px 28px 32px;overflow-y:auto;max-height:calc(86vh - 77px);}
+  dialog.full-menu .fm-cats{column-count:2;column-gap:40px;}
+  dialog.full-menu .fm-cat{break-inside:avoid;margin-bottom:26px;}
+  dialog.full-menu .fm-cat h4{font-family:"Oswald";text-transform:uppercase;font-weight:600;
+    font-size:17px;letter-spacing:-.01em;color:var(--accent-deep);margin:0 0 6px;}
+  dialog.full-menu .row{display:flex;align-items:baseline;gap:10px;padding:7px 0;
+    border-bottom:1px solid var(--line);}
+  dialog.full-menu .row:last-child{border-bottom:none;}
+  dialog.full-menu .nm{font-weight:600;font-size:15px;}
+  dialog.full-menu .fl{font-size:12px;color:var(--muted);flex:1;}
+  dialog.full-menu .pr{font-size:14px;font-weight:600;white-space:nowrap;}
+  dialog.full-menu .fm-note{font-size:12px;color:var(--muted);margin-top:4px;}
+
+  [hidden]{display:none !important;}
+  button{font-family:inherit;}
+  .preview-bar{background:var(--paper-2);border-bottom:1px solid var(--line);}
+  .preview-bar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-block:12px;}
+  .preview-bar .over{margin-right:8px;}
+  .preview-bar .btn{padding:8px 16px;font-size:14px;font-weight:600;}
+  .preview-bar .btn[aria-pressed="true"]{background:var(--accent-deep);border-color:var(--accent-deep);color:var(--on-accent);}
+  .demo-note{color:var(--muted);font-size:13px;margin:0 0 24px;}
+  .section{padding-block:64px;}
+  .sec-head{margin-bottom:24px;}
+  .sec-head .over{display:block;margin-bottom:8px;}
+  .menu-note{margin-top:24px;}
+  .menu-note button{font-size:16px;min-height:44px;}
+  .menu-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;}
+  .menu-card{min-width:0;}
+  .menu-card h3{margin:12px 0 0;font:600 17px/1.25 "Golos Text",sans-serif;}
+  .menu-card p{margin:8px 0;color:var(--muted);font-size:13px;}
+  .menu-card strong{font-size:16px;font-weight:600;}
+  .thumb,.card-photo{display:block;padding:0;background:var(--paper-2);border:0;cursor:zoom-in;border-radius:var(--r-md);}
+  .thumb img,.card-photo img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit;}
+  .card-photo{width:100%;aspect-ratio:4/3;}
+  dialog.full-menu[open]{display:flex;flex-direction:column;}
+  dialog.full-menu .fm-body{min-height:0;max-height:none;overflow-y:auto;overscroll-behavior:contain;}
+  dialog.full-menu .row{display:grid;grid-template-columns:80px minmax(0,1fr) auto;align-items:center;gap:12px;padding:8px 0;}
+  dialog.full-menu .nm,dialog.full-menu .fl{display:block;overflow-wrap:anywhere;}
+  dialog.full-menu .fl{margin-top:4px;line-height:1.35;}
+  dialog.full-menu .fm-close,.photo-close{width:44px;height:44px;}
+  .thumb{width:80px;height:80px;}
+  .photo-dialog{width:min(520px,calc(100% - 32px));max-height:calc(100dvh - 32px);border:0;border-radius:var(--r-md);padding:16px;background:var(--paper);color:var(--ink);}
+  .photo-dialog::backdrop{background:rgba(38,34,31,.7);}
+  .photo-dialog img{display:block;width:100%;max-height:calc(100dvh - 116px);object-fit:contain;border-radius:var(--r-md);}
+  .photo-dialog form{display:flex;justify-content:flex-end;margin-bottom:8px;}
+  .photo-close{padding:0;justify-content:center;font-size:23px;}
+  @media (max-width:860px){
+    :root{--gutter:24px;}
+    .nav{display:none;}
+    .mnav{display:block;}
+    .head .wrap{gap:12px;}
+    .mnav nav{left:auto;right:0;}
+    .menu-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px;}
+    .section{padding-block:32px 56px;}
+  }
+  @media (max-width:700px){
+    dialog.full-menu{position:fixed;inset:0;width:100%;max-width:none;height:100%;max-height:100dvh;margin:0;border-radius:0;}
+    dialog.full-menu .fm-head{padding:12px 24px;}
+    dialog.full-menu .fm-body{padding:16px 24px 32px;}
+    dialog.full-menu .fm-cats{column-count:1;}
+  }
+  @media (max-width:420px){
+    .head .wrap{gap:8px;}
+    .head .btn{padding-inline:12px;}
+    .menu-list .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;}
+    .menu-list .fl{grid-column:1;grid-row:2;}
+    .menu-list .pr{grid-column:2;grid-row:1;}
+    dialog.full-menu .row{gap:8px;}
+  }
+</style>
+</head>
+<body>
+<header class="head">
+  <div class="wrap">
+    <a class="brand" href="../mera.html"><img src="../assets/logo/mera-icon-red.jpg" alt="mera"><b>mera</b></a>
+    <nav class="nav"><a href="#menu" data-open-menu>Меню</a><a href="../mera.html#about">О нас</a><a href="../mera.html#find">Найти нас</a></nav>
+    <span class="spacer"></span>
+    <details class="mnav">
+      <summary aria-label="Меню разделов"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+      <nav><a href="#menu" data-open-menu>Меню</a><a href="../mera.html#about">О нас</a><a href="../mera.html#find">Найти нас</a></nav>
+    </details>
+    <a class="btn btn-primary" href="https://wa.me/79882619464" target="_blank" rel="noopener">Заказать <svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
+  </div>
+</header>
+<aside class="preview-bar" aria-label="Варианты меню">
+  <div class="wrap">
+    <span class="over">Веер меню</span>
+    <button class="btn btn-secondary" type="button" data-variant="list" aria-pressed="true">1. Компактное меню</button>
+    <button class="btn btn-secondary" type="button" data-variant="cards" aria-pressed="false">2. Четыре карточки</button>
+  </div>
+</aside>
+
+<main>
+<section class="section" id="menu">
+  <div class="wrap">
+    <div class="sec-head"><span class="over">Меню</span><h2>Что варим</h2></div>
+    <div class="menu-list">
+      <div class="row"><span class="nm">Капучино</span><span class="fl">классика на своём молоке</span><span class="pr">от 220 ₽</span></div>
+      <div class="row"><span class="nm">Раф</span><span class="fl">ваниль, баунти, арахис, миндаль, солёная карамель</span><span class="pr">280 ₽</span></div>
+      <div class="row"><span class="nm">Фильтр</span><span class="fl">зерно недели</span><span class="pr">от 170 ₽</span></div>
+      <div class="row"><span class="nm">Какао</span><span class="fl">густое, для холодных дней</span><span class="pr">от 220 ₽</span></div>
+    </div>
+    <div class="menu-cards" hidden>
+        <article class="menu-card">
+          <button class="card-photo" type="button" data-photo aria-label="Увеличить фото: Капучино"><img src="напиток.webp" alt="" width="360" height="270"></button>
+          <h3>Капучино</h3>
+          <p>классика на своём молоке</p>
+          <strong>от 220 ₽</strong>
+        </article>
+        <article class="menu-card">
+          <button class="card-photo" type="button" data-photo aria-label="Увеличить фото: Раф"><img src="напиток.webp" alt="" width="360" height="270"></button>
+          <h3>Раф</h3>
+          <p>ваниль, баунти, арахис, миндаль, солёная карамель</p>
+          <strong>280 ₽</strong>
+        </article>
+        <article class="menu-card">
+          <button class="card-photo" type="button" data-photo aria-label="Увеличить фото: Фильтр"><img src="напиток.webp" alt="" width="360" height="270"></button>
+          <h3>Фильтр</h3>
+          <p>зерно недели</p>
+          <strong>от 170 ₽</strong>
+        </article>
+        <article class="menu-card">
+          <button class="card-photo" type="button" data-photo aria-label="Увеличить фото: Какао"><img src="напиток.webp" alt="" width="360" height="270"></button>
+          <h3>Какао</h3>
+          <p>густое, для холодных дней</p>
+          <strong>от 220 ₽</strong>
+        </article>
+    </div>
+    <div class="menu-note"><button class="link-arrow" type="button" data-open-menu>Полное меню <svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>
+  </div>
+</section>
+</main>
+<dialog id="full-menu" class="full-menu" aria-labelledby="catalog-title">
+  <div class="fm-head">
+    <h3 id="catalog-title">Полное меню</h3>
+    <button class="fm-close" type="button" data-close-menu aria-label="Закрыть">
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="fm-body">
+    <p class="demo-note">В макете везде одно пробное фото. Нажми на него, чтобы увеличить.</p>
+    <div class="fm-cats">
+      <div class="fm-cat">
+        <h4>Чёрный кофе</h4>
+        <div class="row"><button class="thumb" type="button" data-photo aria-label="Увеличить фото: Американо"><img src="напиток.webp" alt="" width="80" height="80" loading="lazy"></button><div class="item-copy"><span class="nm">Американо</span></div><span class="pr">180 ₽</span></div>
+        <div class="row"><button class="thumb" type="button" data-photo aria-label="Увеличить фото: Фильтр"><img src="напиток.webp" alt="" width="80" height="80" loading="lazy"></button><div class="item-copy"><span class="nm">Фильтр</span><span class="fl">зерно недели</span></div><span class="pr">170 / 210 ₽</span></div>
+        <div class="row"><button class="thumb" type="button" data-photo aria-label="Увеличить фото: Пунго"><img src="напиток.webp" alt="" width="80" height="80" loading="lazy"></button><div class="item-copy"><span class="nm">Пунго</span></div><span class="pr">190 ₽</span></div>
+        <div class="row"><button class="thumb" type="button" data-photo aria-label="Увеличить фото: Эспрессо"><img src="напиток.webp" alt="" width="80" height="80" loading="lazy"></button><div class="item-copy"><span class="nm">Эспрессо</span></div><span class="pr">200 ₽</span></div>
+        <div class="row"><button class="thumb" type="button" data-photo aria-label="Увеличить фото: V60"><img src="напиток.webp" alt="" width="80" height="80" loading="lazy"></button><div class="item-copy"><span class="nm">V60</span></div><span class="pr">250 ₽</span></div>
+      </div>
+      <div class="fm-cat">
+        <h4>Классика</h4>
+        <div class="row"><button class="thumb" type="button" data-photo aria-label="Увеличить фото: Капучино"><img src="напиток.webp" alt="" width="80" height="80" loading="lazy"></button><div class="item-copy"><span class="nm">Капучино</span><span class="fl">на своём молоке</span></div><span class="pr">220 / 260 ₽</span></div>
+        <div class="row"><button class="thumb" type="button" data-photo aria-label="Увеличить фото: Латте"><img src="напиток.webp" alt="" width="80" height="80" loading="lazy"></button><div class="item-copy"><span class="nm">Латте</span></div><span class="pr">260 ₽</span></div>
+        <div class="row"><button class="thumb" type="button" data-photo aria-label="Увеличить фото: Флэт Уайт"><img src="напиток.webp" alt="" width="80" height="80" loading="lazy"></button><div class="item-copy"><span class="nm">Флэт Уайт</span></div><span class="pr">230 ₽</span></div>
+      </div>
+      <div class="fm-cat">
+        <h4>Холодный кофе</h4>
+        <div class="row"><button class="thumb" type="button" data-photo aria-label="Увеличить фото: Айс латте"><img src="напиток.webp" alt="" width="80" height="80" loading="lazy"></button><div class="item-copy"><span class="nm">Айс латте</span></div><span class="pr">260 ₽</span></div>
+        <div class="row"><button class="thumb" type="button" data-photo aria-label="Увеличить фото: Колд брю кола"><img src="напиток.webp" alt="" width="80" height="80" loading="lazy"></button><div class="item-copy"><span class="nm">Колд брю кола</span></div><span class="pr">290 ₽</span></div>
+        <div class="row"><button class="thumb" type="button" data-photo aria-label="Увеличить фото: Бамбл"><img src="напиток.webp" alt="" width="80" height="80" loading="lazy"></button><div class="item-copy"><span class="nm">Бамбл</span></div><span class="pr">340 ₽</span></div>
+      </div>
+      <div class="fm-cat">
+        <h4>Айс кофе</h4>
+        <div class="row"><button class="thumb" type="button" data-photo aria-label="Увеличить фото: Классика"><img src="напиток.webp" alt="" width="80" height="80" loading="lazy"></button><div class="item-copy"><span class="nm">Классика</span></div><span class="pr">300 / 340 ₽</span></div>
+        <div class="row"><button class="thumb" type="button" data-photo aria-label="Увеличить фото: Арахис"><img src="напиток.webp" alt="" width="80" height="80" loading="lazy"></button><div class="item-copy"><span class="nm">Арахис</span></div><span class="pr">330 / 370 ₽</span></div>
+        <div class="row"><button class="thumb" type="button" data-photo aria-label="Увеличить фото: Матча"><img src="напиток.webp" alt="" width="80" height="80" loading="lazy"></button><div class="item-copy"><span class="nm">Матча</span></div><span class="pr">330 / 370 ₽</span></div>
+        <div class="row"><button class="thumb" type="button" data-photo aria-label="Увеличить фото: Миндаль"><img src="напиток.webp" alt="" width="80" height="80" loading="lazy"></button><div class="item-copy"><span class="nm">Миндаль</span></div><span class="pr">330 / 370 ₽</span></div>
+        <div class="row"><button class="thumb" type="button" data-photo aria-label="Увеличить фото: Солёная карамель"><img src="напиток.webp" alt="" width="80" height="80" loading="lazy"></button><div class="item-copy"><span class="nm">Солёная карамель</span></div><span class="pr">330 / 370 ₽</span></div>
+      </div>
+      <div class="fm-cat">
+        <h4>Раф</h4>
+        <div class="row"><button class="thumb" type="button" data-photo aria-label="Увеличить фото: Ваниль"><img src="напиток.webp" alt="" width="80" height="80" loading="lazy"></button><div class="item-copy"><span class="nm">Ваниль</span></div><span class="pr">280 ₽</span></div>
+        <div class="row"><button class="thumb" type="button" data-photo aria-label="Увеличить фото: Баунти"><img src="напиток.webp" alt="" width="80" height="80" loading="lazy"></button><div class="item-copy"><span class="nm">Баунти</span></div><span class="pr">280 ₽</span></div>
+        <div class="row"><button class="thumb" type="button" data-photo aria-label="Увеличить фото: Арахис"><img src="напиток.webp" alt="" width="80" height="80" loading="lazy"></button><div class="item-copy"><span class="nm">Арахис</span></div><span class="pr">280 ₽</span></div>
+        <div class="row"><button class="thumb" type="button" data-photo aria-label="Увеличить фото: Миндаль"><img src="напиток.webp" alt="" width="80" height="80" loading="lazy"></button><div class="item-copy"><span class="nm">Миндаль</span></div><span class="pr">280 ₽</span></div>
+        <div class="row"><button class="thumb" type="button" data-photo aria-label="Увеличить фото: Солёная карамель"><img src="напиток.webp" alt="" width="80" height="80" loading="lazy"></button><div class="item-copy"><span class="nm">Солёная карамель</span></div><span class="pr">280 ₽</span></div>
+      </div>
+      <div class="fm-cat">
+        <h4>Не кофе</h4>
+        <div class="row"><button class="thumb" type="button" data-photo aria-label="Увеличить фото: Какао / айс какао"><img src="напиток.webp" alt="" width="80" height="80" loading="lazy"></button><div class="item-copy"><span class="nm">Какао / айс какао</span></div><span class="pr">220 / 260 ₽</span></div>
+        <div class="row"><button class="thumb" type="button" data-photo aria-label="Увеличить фото: Апельсиновый фреш"><img src="напиток.webp" alt="" width="80" height="80" loading="lazy"></button><div class="item-copy"><span class="nm">Апельсиновый фреш</span></div><span class="pr">300 ₽</span></div>
+        <div class="row"><button class="thumb" type="button" data-photo aria-label="Увеличить фото: Гранатовый фреш"><img src="напиток.webp" alt="" width="80" height="80" loading="lazy"></button><div class="item-copy"><span class="nm">Гранатовый фреш</span></div><span class="pr">400 ₽</span></div>
+        <div class="row"><button class="thumb" type="button" data-photo aria-label="Увеличить фото: Матча латте"><img src="напиток.webp" alt="" width="80" height="80" loading="lazy"></button><div class="item-copy"><span class="nm">Матча латте</span></div><span class="pr">270 ₽</span></div>
+        <div class="row"><button class="thumb" type="button" data-photo aria-label="Увеличить фото: Матча тоник"><img src="напиток.webp" alt="" width="80" height="80" loading="lazy"></button><div class="item-copy"><span class="nm">Матча тоник</span></div><span class="pr">290 ₽</span></div>
+        <div class="row"><button class="thumb" type="button" data-photo aria-label="Увеличить фото: Матча бамбл"><img src="напиток.webp" alt="" width="80" height="80" loading="lazy"></button><div class="item-copy"><span class="nm">Матча бамбл</span></div><span class="pr">340 ₽</span></div>
+        <div class="row"><button class="thumb" type="button" data-photo aria-label="Увеличить фото: Матча манго"><img src="напиток.webp" alt="" width="80" height="80" loading="lazy"></button><div class="item-copy"><span class="nm">Матча манго</span></div><span class="pr">340 ₽</span></div>
+      </div>
+      <div class="fm-cat">
+        <h4>Тоник</h4>
+        <div class="row"><button class="thumb" type="button" data-photo aria-label="Увеличить фото: Эспрессо-тоник"><img src="напиток.webp" alt="" width="80" height="80" loading="lazy"></button><div class="item-copy"><span class="nm">Эспрессо-тоник</span></div><span class="pr">300 ₽</span></div>
+        <div class="row"><button class="thumb" type="button" data-photo aria-label="Увеличить фото: Гранат"><img src="напиток.webp" alt="" width="80" height="80" loading="lazy"></button><div class="item-copy"><span class="nm">Гранат</span></div><span class="pr">300 ₽</span></div>
+        <div class="row"><button class="thumb" type="button" data-photo aria-label="Увеличить фото: Вишня-гранат"><img src="напиток.webp" alt="" width="80" height="80" loading="lazy"></button><div class="item-copy"><span class="nm">Вишня-гранат</span></div><span class="pr">300 ₽</span></div>
+        <div class="row"><button class="thumb" type="button" data-photo aria-label="Увеличить фото: Гранат-малина"><img src="напиток.webp" alt="" width="80" height="80" loading="lazy"></button><div class="item-copy"><span class="nm">Гранат-малина</span></div><span class="pr">300 ₽</span></div>
+        <div class="row"><button class="thumb" type="button" data-photo aria-label="Увеличить фото: Арбуз"><img src="напиток.webp" alt="" width="80" height="80" loading="lazy"></button><div class="item-copy"><span class="nm">Арбуз</span></div><span class="pr">300 ₽</span></div>
+      </div>
+      <div class="fm-cat">
+        <h4>Бабл-ти</h4>
+        <div class="row"><button class="thumb" type="button" data-photo aria-label="Увеличить фото: Молочный"><img src="напиток.webp" alt="" width="80" height="80" loading="lazy"></button><div class="item-copy"><span class="nm">Молочный</span></div><span class="pr">320 ₽</span></div>
+        <div class="row"><button class="thumb" type="button" data-photo aria-label="Увеличить фото: Шоколадный"><img src="напиток.webp" alt="" width="80" height="80" loading="lazy"></button><div class="item-copy"><span class="nm">Шоколадный</span></div><span class="pr">330 ₽</span></div>
+        <div class="row"><button class="thumb" type="button" data-photo aria-label="Увеличить фото: Клубничный"><img src="напиток.webp" alt="" width="80" height="80" loading="lazy"></button><div class="item-copy"><span class="nm">Клубничный</span></div><span class="pr">330 ₽</span></div>
+        <div class="row"><button class="thumb" type="button" data-photo aria-label="Увеличить фото: Орео"><img src="напиток.webp" alt="" width="80" height="80" loading="lazy"></button><div class="item-copy"><span class="nm">Орео</span></div><span class="pr">330 ₽</span></div>
+      </div>
+      <div class="fm-cat">
+        <h4>Лимонады</h4>
+        <div class="row"><button class="thumb" type="button" data-photo aria-label="Увеличить фото: Щавель"><img src="напиток.webp" alt="" width="80" height="80" loading="lazy"></button><div class="item-copy"><span class="nm">Щавель</span></div><span class="pr">270 / 300 ₽</span></div>
+        <div class="row"><button class="thumb" type="button" data-photo aria-label="Увеличить фото: Лайм-маракуйя"><img src="напиток.webp" alt="" width="80" height="80" loading="lazy"></button><div class="item-copy"><span class="nm">Лайм-маракуйя</span></div><span class="pr">270 / 300 ₽</span></div>
+        <div class="row"><button class="thumb" type="button" data-photo aria-label="Увеличить фото: Вишня-кола"><img src="напиток.webp" alt="" width="80" height="80" loading="lazy"></button><div class="item-copy"><span class="nm">Вишня-кола</span></div><span class="pr">270 / 300 ₽</span></div>
+        <div class="row"><button class="thumb" type="button" data-photo aria-label="Увеличить фото: Вишня-гранат"><img src="напиток.webp" alt="" width="80" height="80" loading="lazy"></button><div class="item-copy"><span class="nm">Вишня-гранат</span></div><span class="pr">270 / 300 ₽</span></div>
+      </div>
+      <div class="fm-cat">
+        <h4>Коктейли</h4>
+        <div class="row"><button class="thumb" type="button" data-photo aria-label="Увеличить фото: Молочный"><img src="напиток.webp" alt="" width="80" height="80" loading="lazy"></button><div class="item-copy"><span class="nm">Молочный</span></div><span class="pr">280 / 310 ₽</span></div>
+        <div class="row"><button class="thumb" type="button" data-photo aria-label="Увеличить фото: Банановый"><img src="напиток.webp" alt="" width="80" height="80" loading="lazy"></button><div class="item-copy"><span class="nm">Банановый</span></div><span class="pr">290 / 320 ₽</span></div>
+        <div class="row"><button class="thumb" type="button" data-photo aria-label="Увеличить фото: Шоколадный"><img src="напиток.webp" alt="" width="80" height="80" loading="lazy"></button><div class="item-copy"><span class="nm">Шоколадный</span></div><span class="pr">290 / 320 ₽</span></div>
+        <div class="row"><button class="thumb" type="button" data-photo aria-label="Увеличить фото: Клубничный"><img src="напиток.webp" alt="" width="80" height="80" loading="lazy"></button><div class="item-copy"><span class="nm">Клубничный</span></div><span class="pr">290 / 320 ₽</span></div>
+        <div class="row"><button class="thumb" type="button" data-photo aria-label="Увеличить фото: Орео"><img src="напиток.webp" alt="" width="80" height="80" loading="lazy"></button><div class="item-copy"><span class="nm">Орео</span></div><span class="pr">290 / 320 ₽</span></div>
+      </div>
+      <div class="fm-cat">
+        <h4>Чаи</h4>
+        <div class="row"><button class="thumb" type="button" data-photo aria-label="Увеличить фото: Малина-имбирь"><img src="напиток.webp" alt="" width="80" height="80" loading="lazy"></button><div class="item-copy"><span class="nm">Малина-имбирь</span></div><span class="pr">250 ₽</span></div>
+        <div class="row"><button class="thumb" type="button" data-photo aria-label="Увеличить фото: Облепиха-апельсин"><img src="напиток.webp" alt="" width="80" height="80" loading="lazy"></button><div class="item-copy"><span class="nm">Облепиха-апельсин</span></div><span class="pr">250 ₽</span></div>
+        <div class="row"><button class="thumb" type="button" data-photo aria-label="Увеличить фото: Сенча де май био"><img src="напиток.webp" alt="" width="80" height="80" loading="lazy"></button><div class="item-copy"><span class="nm">Сенча де май био</span></div><span class="pr">250 ₽</span></div>
+        <div class="row"><button class="thumb" type="button" data-photo aria-label="Увеличить фото: Небесная гора"><img src="напиток.webp" alt="" width="80" height="80" loading="lazy"></button><div class="item-copy"><span class="nm">Небесная гора</span></div><span class="pr">250 ₽</span></div>
+        <div class="row"><button class="thumb" type="button" data-photo aria-label="Увеличить фото: Флэйр де гейша"><img src="напиток.webp" alt="" width="80" height="80" loading="lazy"></button><div class="item-copy"><span class="nm">Флэйр де гейша</span></div><span class="pr">250 ₽</span></div>
+      </div>
+      <div class="fm-cat">
+        <h4>Допы</h4>
+        <div class="row"><button class="thumb" type="button" data-photo aria-label="Увеличить фото: Молоко"><img src="напиток.webp" alt="" width="80" height="80" loading="lazy"></button><div class="item-copy"><span class="nm">Молоко</span><span class="fl">безлактозное / кокосовое / банановое</span></div><span class="pr">80 ₽</span></div>
+        <div class="row"><button class="thumb" type="button" data-photo aria-label="Увеличить фото: Сироп"><img src="напиток.webp" alt="" width="80" height="80" loading="lazy"></button><div class="item-copy"><span class="nm">Сироп</span><span class="fl">карамель / кокос / орех / солёная карамель</span></div><span class="pr">+40 ₽</span></div>
+        <div class="row"><button class="thumb" type="button" data-photo aria-label="Увеличить фото: Мороженое"><img src="напиток.webp" alt="" width="80" height="80" loading="lazy"></button><div class="item-copy"><span class="nm">Мороженое</span></div><span class="pr">+80 ₽</span></div>
+      </div>
+    </div>
+    <p class="fm-note">Цены и позиции — по меню mera на момент публикации сайта, могут измениться.</p>
+  </div>
+</dialog>
+
+<dialog class="photo-dialog" aria-label="Пробное фото напитка">
+  <form method="dialog">
+    <button class="btn btn-secondary photo-close" aria-label="Закрыть фото">×</button>
+  </form>
+  <img src="напиток.webp" alt="Пробное фото чашки капучино" width="640" height="640">
+</dialog>
+<script>
+  const choices = document.querySelectorAll('[data-variant]');
+  const summaryList = document.querySelector('.menu-list');
+  const summaryCards = document.querySelector('.menu-cards');
+  for (const choice of choices) {
+    choice.addEventListener('click', () => {
+      const cards = choice.dataset.variant === 'cards';
+      summaryList.hidden = cards;
+      summaryCards.hidden = !cards;
+      for (const button of choices) button.setAttribute('aria-pressed', button === choice);
+    });
+  }
+
+  const navigation = document.querySelector('.mnav');
+  const catalog = document.querySelector('.full-menu');
+  const photo = document.querySelector('.photo-dialog');
+  document.addEventListener('click', (event) => {
+    if (!navigation.contains(event.target)) navigation.open = false;
+    if (event.target.closest('[data-open-menu]')) {
+      event.preventDefault();
+      const fromHamburger = navigation.contains(event.target);
+      catalog.showModal();
+      navigation.open = false;
+      if (fromHamburger) {
+        catalog.addEventListener('close', () => navigation.querySelector('summary').focus(), {once:true});
+      }
+    }
+    if (event.target.closest('[data-close-menu]') || event.target === catalog) catalog.close();
+    if (event.target.closest('[data-photo]')) photo.showModal();
+    if (event.target === photo) photo.close();
+  });
+</script>
+</body>
+</html>
